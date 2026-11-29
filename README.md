@@ -41,6 +41,16 @@ https://fsdyj.cc/emotion-qa/api/v1/mcp
 
 ## 快速接入
 
+### 懒人安装：一句话让 AI 帮你装好（推荐）
+
+如果你正在用 **Claude Code / Codex / OpenCode / WorkBuddy** 等支持执行命令的 AI 工具，直接把下面这段话复制发给它：
+
+```text
+请帮我安装「猫爵士 · 情绪与关系分析」MCP 和 Skill：
+仓库地址：https://github.com/maojueshi008-cyber/maojueshi-relationship-mcp
+请克隆到临时目录后，阅读里面的 README.md 和 skills/maojueshi/INSTALL.md，按当前客户端的规范把远程 MCP 服务（maojueshi）和 skills/maojueshi 技能都配置好，完成后告诉我怎么验证。
+```
+
 ### 方式一：只加 MCP 服务（所有支持远程 MCP 的客户端）
 
 ```json
@@ -67,6 +77,8 @@ claude mcp add --transport http maojueshi https://fsdyj.cc/emotion-qa/api/v1/mcp
 1. 按方式一添加 MCP 服务；
 2. 把本仓库的 [`skills/maojueshi/`](skills/maojueshi) 整个文件夹复制到客户端的 skills 目录：
    - Claude Code：`~/.claude/skills/`
+   - Codex：`~/.agents/skills/` 或 `~/.codex/skills/`
+   - OpenCode：`~/.config/opencode/skills/`
    - WorkBuddy：`~/.workbuddy/skills/`
 3. 重启客户端，输入 `/` 能看到 `maojueshi` 即成功。
 
