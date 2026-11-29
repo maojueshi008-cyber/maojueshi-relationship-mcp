@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "maojueshi": {
+      "type": "streamableHttp",
+      "url": "https://fsdyj.cc/emotion-qa/api/v1/mcp",
+      "timeout": 30000
+    }
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "mcpServers": {
+    "maojueshi": {
+      "type": "streamableHttp",
+      "url": "https://fsdyj.cc/emotion-qa/api/v1/mcp",
+      "timeout": 30000,
+      "x-workbuddy": {
+        "displayName": {
+          "zh": "猫爵士 · 情绪与关系分析",
+          "en": "Maojueshi · Relationship Analysis"
+        },
+        "description": {
+          "zh": "多轮聊天给关系诊断（红黄绿灯），另有定位/识人/分析/打法/回话等分析工具。注册送 500 积分。",
+          "en": "Free multi-turn chat with a relationship diagnosis, plus positioning, profiling and strategy tools."
+        }
+      }
+    }
+  }
+}
