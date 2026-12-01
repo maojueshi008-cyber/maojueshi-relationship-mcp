@@ -12,7 +12,7 @@
   <a href="./LICENSE"><img src="https://img.shields.io/badge/License-MIT-lightgrey?style=flat-square" alt="MIT License" /></a>
 </p>
 
-**Maojueshi Relationship MCP** is a remote **Model Context Protocol (MCP)** server (Streamable HTTP) and Agent Skill for **interpersonal relationship analysis, dating & social dynamics, person profiling, boundary assessment, and communication reply strategy**.
+**Maojueshi Relationship MCP** is a remote **Model Context Protocol (MCP)** server (Streamable HTTP) and **Claude Code / Cursor / Codex Agent Skill** for **AI dating & texting advice, interpersonal relationship analysis, social dynamics, person profiling, boundary assessment, and communication reply strategy**.
 
 Built on **15 years of relationship-counseling practice** by **Maojueshi (猫爵士)**, the engine translates raw messages and real-life events into structured, falsifiable insights:
 

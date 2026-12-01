@@ -2,7 +2,7 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-10-17/server.schema.json",
   "name": "io.github.maojueshi008-cyber/maojueshi-relationship-mcp",
   "title": "Maojueshi Relationship Analysis MCP (猫爵士人际关系分析)",
-  "description": "Remote MCP server & Agent Skill for interpersonal relationship analysis, social dynamics, dating psychology, person profiling, boundary assessment, and communication reply strategy. Free anonymous diagnosis tool included.",
+  "description": "Remote MCP server & Claude Code / Cursor Agent Skill for AI dating & texting advice, interpersonal relationship analysis, social dynamics, relationship psychology, person profiling, boundary assessment, and communication reply strategy (怎么回女生消息 / 看透关系 / 人际关系分析). Free anonymous diagnosis tool included.",
   "version": "1.0.0",
   "websiteUrl": "https://fsdyj.cc",
   "repository": {

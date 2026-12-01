@@ -12,10 +12,10 @@
   <a href="./LICENSE"><img src="https://img.shields.io/badge/License-MIT-lightgrey?style=flat-square" alt="MIT License" /></a>
 </p>
 
-> **面向人际关系分析、亲密关系诊断、人物行为侧写与沟通回复决策的远程 MCP Server + Agent Skill。**
-> 由 **猫爵士（15 年关系咨询经验）** 主理，把「对方说了什么 / 发生了什么」拆解为可复核的事实证据、关系阶段定位、边界授权与低压下一步建议。
+> **怎么回女生消息、看透关系、人际关系分析与识人侧写的远程 MCP Server & Claude Code / Cursor Skill（AI 恋爱军师 / 情感咨询分析引擎）。**
+> 由 **猫爵士（15 年关系咨询经验）** 主理，把「对方说了什么 / 聊天记录 / 发生了什么」拆解为可复核的事实证据、关系阶段定位、边界授权与低压下一步建议。
 >
-> **English Overview:** Remote **Model Context Protocol (MCP)** server (Streamable HTTP) & Agent Skill for **interpersonal relationship analysis, dating & social dynamics, person profiling, boundary assessment, and communication reply strategy** — built on 15 years of counseling practice. Includes a **free, no-API-key multi-turn relationship diagnosis tool (`zhenduan`)**. 👉 **[Read full English documentation (`README.en.md`) →](./README.en.md)**
+> **English Overview:** Remote **Model Context Protocol (MCP)** server (Streamable HTTP) & **Claude Code / Cursor Agent Skill** for **AI dating & texting advice, interpersonal relationship analysis, social dynamics, person profiling, boundary assessment, and communication reply strategy** — built on 15 years of counseling practice. Includes a **free, no-API-key multi-turn relationship diagnosis tool (`zhenduan`)**. 👉 **[Read full English documentation (`README.en.md`) →](./README.en.md)**
 
 ---
 
