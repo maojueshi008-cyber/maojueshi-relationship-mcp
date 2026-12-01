@@ -1,13 +1,13 @@
 {
   "name": "maojueshi",
   "version": "1.0.0",
-  "description": "猫爵士 · 情绪与关系分析。装好即用：自带一个远程 MCP（9 个工具）和一个 maojueshi 技能，输入 /maojueshi 或让 AI 免费聊天做关系诊断。注册送 500 积分。",
+  "description": "猫爵士 · 人际与亲密关系分析 MCP（Maojueshi Relationship Analysis MCP）。装好即用：远程 Streamable HTTP MCP（9 个工具）+ maojueshi 技能，支持免费多轮关系诊断与深度定位/识人/侧写/打法/回话分析。",
   "author": {
     "name": "猫爵士",
     "email": ""
   },
   "homepage": {
-    "url": "https://fsdyj.cc/emotion-qa/#/connect",
+    "url": "https://fsdyj.cc/emotion-qa/#/account",
     "type": "website"
   },
   "license": "MIT",

@@ -1,0 +1,26 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-10-17/server.schema.json",
+  "name": "io.github.maojueshi008-cyber/maojueshi-relationship-mcp",
+  "title": "Maojueshi Relationship Analysis MCP (猫爵士人际关系分析)",
+  "description": "Remote MCP server & Agent Skill for interpersonal relationship analysis, social dynamics, dating psychology, person profiling, boundary assessment, and communication reply strategy. Free anonymous diagnosis tool included.",
+  "version": "1.0.0",
+  "websiteUrl": "https://fsdyj.cc",
+  "repository": {
+    "url": "https://github.com/maojueshi008-cyber/maojueshi-relationship-mcp",
+    "source": "github"
+  },
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://fsdyj.cc/emotion-qa/api/v1/mcp",
+      "headers": [
+        {
+          "name": "Authorization",
+          "description": "Optional for free diagnosis (`zhenduan` / `zhushi`). Required (`Bearer eqa_...`) for deep analysis tools and `credits`.",
+          "isRequired": false,
+          "isSecret": true
+        }
+      ]
+    }
+  ]
+}
