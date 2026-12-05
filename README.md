@@ -79,9 +79,13 @@
 
 **中文提示词：**
 ```text
-请帮我安装「猫爵士 · 情绪与关系分析」MCP 和 Skill：
+请帮我安装「猫爵士 · 情绪与关系分析」MCP、Skill 和命令：
 仓库地址：https://github.com/maojueshi008-cyber/maojueshi-relationship-mcp
-请克隆到临时目录后，阅读里面的 README.md 和 skills/maojueshi/INSTALL.md，按当前客户端的规范把远程 MCP 服务（maojueshi）和 skills/maojueshi 技能都配置好，完成后告诉我怎么验证。
+请克隆到临时目录后，阅读里面的 README.md 和 skills/maojueshi/INSTALL.md，按当前客户端的规范装三样：
+1) 远程 MCP 服务 maojueshi（https://fsdyj.cc/emotion-qa/api/v1/mcp）
+2) skills/maojueshi 技能
+3) commands/ 里的 9 个命令（必须装，否则 /maojueshi:zhenduan 这类指令打不出来）
+完成后告诉我怎么验证。
 ```
 
 **English Prompt:**
@@ -118,12 +122,24 @@ claude mcp add --transport http maojueshi https://fsdyj.cc/emotion-qa/api/v1/mcp
 ```
 > 绑定 API Key 时，可添加 `"headers": { "Authorization": "Bearer eqa_your_api_key" }`，或在 URL 后附 `?key=eqa_your_api_key`。不配 Key 即可直接免费体验 `zhenduan` 与 `zhushi`。
 
-#### 3. 安装 Agent Skill（让 AI 遵循调用纪律，避免误扣积分）
+#### 3. 安装 Agent Skill 和命令（缺一不可）
+
+**3.1 技能**（让 AI 遵循调用纪律，避免误扣积分）
 将本仓库的 [`skills/maojueshi/`](./skills/maojueshi) 整个文件夹复制到对应客户端目录并重启：
 - **Claude Code**：`~/.claude/skills/maojueshi`
 - **Codex**：`~/.agents/skills/maojueshi` 或 `~/.codex/skills/maojueshi`
 - **OpenCode**：`~/.config/opencode/skills/maojueshi`
-- **WorkBuddy / CodeBuddy**：`~/.workbuddy/skills/maojueshi`（也支持将整仓作为插件安装，见 [`.codebuddy-plugin/plugin.json`](./.codebuddy-plugin/plugin.json)）
+- **WorkBuddy / CodeBuddy**：`~/.workbuddy/skills/maojueshi`
+
+**3.2 命令**（`/maojueshi:zhenduan` 这类指令靠它，**必装**）
+把本仓库的 [`commands/`](./commands) 整个文件夹复制到客户端的命令目录，**文件夹名保持 `maojueshi` 不变**：
+- **Claude Code**：`~/.claude/commands/maojueshi/`
+- **其他客户端**：找它的自定义命令目录，同样建一个 `maojueshi` 子文件夹放进去
+
+> ⚠️ 为什么必须单独装：技能（`SKILL.md`）本身只会注册一个 `/maojueshi`，它里面的文字不会自动变成斜杠指令。只有 commands 目录里的 `.md` 文件才会变成 `/maojueshi:xxx`。漏了这一步，输入 `/maojueshi:zhenduan` 就没有反应。
+
+**3.3 整仓当插件安装**（WorkBuddy / CodeBuddy）
+整仓安装时，`skills/` 和 `commands/` 会自动带上 `maojueshi:` 命名空间，无需手动复制。见 [`.codebuddy-plugin/plugin.json`](./.codebuddy-plugin/plugin.json)。
 
 #### 4. Python 命令行直连（无需任何 MCP 客户端，仅依赖 Python 3 标准库）
 ```bash
@@ -153,6 +169,24 @@ Key 读取优先级：`--key` > 环境变量 `EQA_API_KEY` > `~/.maojueshi/key`�
 7. **[低压推进方法（Low-Pressure Progression）](https://fsdyj.cc/knowledge/concept/low-pressure-progression)** — 具体、低成本、可拒绝的小步推进与明确停止条件
 
 更多知识资产：[知识中心（490+ 篇实战文章）](https://fsdyj.cc/knowledge) · [8 类常见处境与 M1–M9 机制判例库](https://fsdyj.cc/skills/common-problems) · [作者主页](https://fsdyj.cc/author/maojueshi)
+
+---
+
+## 更新记录 / Changelog
+
+### v1.1.0（2026-12-05）
+
+**修复：`/maojueshi:zhenduan` 这类指令在 Claude Code 里打不出来。**
+
+- 原因：之前仓库只有 `skills/maojueshi/SKILL.md`，而技能在 Claude Code 里只注册一个 `/maojueshi`，SKILL.md 里写的"子指令"只是文字，不会变成斜杠命令。
+- 修复：新增 `commands/` 目录，一条指令一个 `.md` 文件，共 9 个。复制到客户端命令目录（或整仓当插件装）后，`/maojueshi:zhenduan` 等指令才真正存在。
+- `skills/maojueshi/INSTALL.md` 从"装两样"改为"装三样"：MCP 服务 + 技能 + 命令，并写清命令放哪。
+- `skills/maojueshi/SKILL.md` 补充提醒：只装技能不装命令，指令打不出来。
+- README 安装章节同步拆成 3.1 技能 / 3.2 命令 / 3.3 整仓插件。
+
+### v1.0.0
+
+- 首次发布：远程 Streamable HTTP MCP（9 个工具）+ `maojueshi` 技能。
 
 ---
 
