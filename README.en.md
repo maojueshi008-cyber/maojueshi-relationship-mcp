@@ -36,7 +36,7 @@ Generic LLM chats tend to flatter the user, over-interpret vague messages, or ha
 2. **Stage-aware boundary calibration:** Evaluates actions against a **7-Stage Relationship Roadmap** so you don't over-escalate beyond granted permission.
 3. **Explicit confidence & falsification criteria:** Deep profiling states confidence levels, what evidence would overturn a conclusion, and testable predictions.
 4. **Actionable stop conditions:** Every strategy defines when to slow down or walk away—never promoting harassment, manipulation, or crossing explicit refusals.
-5. **Safe & idempotent billing:** Free anonymous multi-turn diagnosis (`zhenduan`) works out of the box; paid deep-analysis calls are 10-minute idempotent (safe for agent retries) and auto-refund on backend failure.
+5. **Safe & idempotent billing:** Free anonymous preliminary assessment (`zhenduan`) works out of the box; paid deep-analysis calls are 10-minute idempotent (safe for agent retries) and auto-refund on backend failure.
 
 ---
 
@@ -46,7 +46,7 @@ Once installed, the skill registers a single namespace `maojueshi` with 9 explic
 
 | Tool / Command | Category | What It Does | Inputs | Access |
 |---|---|---|---|---|
-| `zhenduan` | **Free Diagnosis** | Multi-turn chat that asks clarifying questions and outputs a **Red / Yellow / Green light** relationship diagnosis. **Best place to start.** | `question` (required), `session_id` (for follow-up turns) | **Free** (works anonymously without an API key) |
+| `zhenduan` | **Free Preliminary Assessment** | The same assessment as the website: situation, next step, what to avoid, and when to stop. Clarifies if needed. | `question` (required), `clarify_history` (if needed) | **Free** (works anonymously without an API key) |
 | `zhushi` | **Help Menu** | Returns the full tool menu and selection guide. | None | **Free** (no API key needed) |
 | `credits` | **Account** | Checks current credit balance, daily check-in status, and tool pricing. | None | **Free** (API key required) |
 | `dingwei` | **Positioning** | Determines current relationship stage, key signals, core contradiction, information gaps, and realistic trajectory. | `question`, `relationship_id` (optional) | API key required (credit-based) |

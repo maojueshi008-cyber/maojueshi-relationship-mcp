@@ -15,7 +15,7 @@
 > **怎么回女生消息、看透关系、人际关系分析与识人侧写的远程 MCP Server & Claude Code / Cursor Skill（AI 恋爱军师 / 情感咨询分析引擎）。**
 > 由 **猫爵士（15 年关系咨询经验）** 主理，把「对方说了什么 / 聊天记录 / 发生了什么」拆解为可复核的事实证据、关系阶段定位、边界授权与低压下一步建议。
 >
-> **English Overview:** Remote **Model Context Protocol (MCP)** server (Streamable HTTP) & **Claude Code / Cursor Agent Skill** for **AI dating & texting advice, interpersonal relationship analysis, social dynamics, person profiling, boundary assessment, and communication reply strategy** — built on 15 years of counseling practice. Includes a **free, no-API-key multi-turn relationship diagnosis tool (`zhenduan`)**. 👉 **[Read full English documentation (`README.en.md`) →](./README.en.md)**
+> **English Overview:** Remote **Model Context Protocol (MCP)** server (Streamable HTTP) & **Claude Code / Cursor Agent Skill** for **AI dating & texting advice, interpersonal relationship analysis, social dynamics, person profiling, boundary assessment, and communication reply strategy** — built on 15 years of counseling practice. Includes a **free, no-API-key preliminary relationship assessment tool (`zhenduan`)**. 👉 **[Read full English documentation (`README.en.md`) →](./README.en.md)**
 
 ---
 
@@ -41,7 +41,7 @@
 
 | 真实困境 / Scenario | 中文常用问法 | 推荐工具 / Tool |
 |---|---|---|
-| 心里很乱、拿不准局势，想先聊聊 | 「她最近突然变冷了，我不知道怎么回事」 | `/maojueshi:zhenduan`（**免费多轮**，输出红/黄/绿灯） |
+| 心里很乱、拿不准局势，想先聊聊 | 「她最近突然变冷了，我不知道怎么回事」 | `/maojueshi:zhenduan`（**免费初步判断**，给现状、下一步和边界） |
 | 看不清目前关系阶段与边界 | 「我们到底算什么关系？还能往前推吗？」 | `/maojueshi:dingwei`（关系定位） |
 | 刚认识一个人，想快速摸清处事风格 | 「刚认识的相亲对象/同事靠谱吗？」 | `/maojueshi:kuaisufenxiren`（快速识人） |
 | 相处已久的熟人、伴侣或同事行为反复 | 「她为什么总忽冷忽热？怎么看懂这个人？」 | `/maojueshi:fenxishuren`（熟人心理与行为侧写） |
@@ -57,7 +57,7 @@
 
 | 指令 / Tool | 中文能力 | English Purpose | 费用与权限 / Access |
 |---|---|---|---|
-| `zhenduan` | **免费多轮聊天 → 关系诊断（推荐先试）** | Free multi-turn chat → Red/Yellow/Green signal diagnosis | **免费 / Free**（免 API Key 可匿名体验） |
+| `zhenduan` | **免费初步判断（推荐先试）** | Free preliminary assessment: situation, next step, what to avoid, and when to stop | **免费 / Free**（免 API Key 可匿名体验） |
 | `zhushi` | 看指令菜单与选型说明 | Show tool menu & selection guide | **免费 / Free**（免 API Key） |
 | `credits` | 查积分余额、签到状态与单价 | Check credit balance, daily check-in & pricing | **免费 / Free**（需 API Key） |
 | `dingwei` | 关系定位（阶段 / 信号 / 核心矛盾） | Relationship stage & boundary positioning | 需 API Key（按条计费） |

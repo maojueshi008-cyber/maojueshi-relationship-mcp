@@ -12,7 +12,7 @@
 celue / liaotian / shuli / credits。
 
 钥匙优先级：--key > 环境变量 EQA_API_KEY > ~/.maojueshi/key
-zhenduan 不用钥匙也能用（未登录时按来源算游客额度）。
+zhenduan 不用钥匙也能用（与网站免费初步判断共用额度）。
 """
 
 from __future__ import annotations
@@ -33,7 +33,7 @@ TOOLS = (
     "celue",             # 给我一套打法 30 分/条
     "liaotian",          # 如何回话 30 分/条
     "shuli",             # 思路澄清 30 分/条
-    "zhenduan",          # 多轮聊天给关系诊断，免费
+    "zhenduan",          # 免费初步判断
     "credits",           # 查积分与单价
     "zhushi",            # 看说明（菜单），免费
 )
@@ -109,6 +109,7 @@ def main() -> int:
     )
     parser.add_argument("--tool", required=True, choices=TOOLS, help="要调用的工具")
     parser.add_argument("--question", "-q", default="", help="情境描述，越具体越准（≤2000 字）")
+    parser.add_argument("--clarify-history", default="", help="zhenduan 的澄清问答 JSON 数组")
     parser.add_argument("--relationship-id", default="", help="站内已建档的关系 ID（可选）")
     parser.add_argument("--key", default="", help="API Key（eqa_xxx）")
     parser.add_argument("--base", default=DEFAULT_BASE, help=f"服务地址，默认 {DEFAULT_BASE}")
@@ -132,6 +133,15 @@ def main() -> int:
         if len(question) > 2000:
             print("提示：question 超过 2000 字，服务端会静默截断。", file=sys.stderr)
         call_args["question"] = question
+    if args.clarify_history:
+        try:
+            history = json.loads(args.clarify_history)
+            if args.tool != "zhenduan" or not isinstance(history, list):
+                raise ValueError
+        except ValueError:
+            print("错误：--clarify-history 只给 zhenduan 用，格式为 JSON 数组。", file=sys.stderr)
+            return EXIT_FAIL
+        call_args["clarify_history"] = history
     if args.tool in SUPPORTS_RELATIONSHIP and args.relationship_id:
         call_args["relationship_id"] = args.relationship_id.strip()
 
@@ -191,6 +201,8 @@ def main() -> int:
                     file=sys.stderr,
                 )
             return EXIT_CREDIT
+        if code == "FREE_DIAGNOSIS_LIMIT":
+            return EXIT_QUOTA
         if code == "DAILY_LIMIT_EXCEEDED":
             if not args.json:
                 print(
@@ -199,6 +211,9 @@ def main() -> int:
                 )
             return EXIT_QUOTA
         return EXIT_FAIL
+
+    if code == "CLARIFY_REQUIRED":
+        return EXIT_OK
 
     if not args.json and structured:
         charged = structured.get("credits_charged")
